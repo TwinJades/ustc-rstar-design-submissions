@@ -161,11 +161,11 @@ for name, image in layers:
     layer.name = name
     manifest.append({"name": name, "bbox": list(bbox)})
 
-composite.save(ROOT / "科小牛科研助手_透明背景.png", icc_profile=ICC)
+composite.save(ROOT / "科小牛科研版_透明背景.png", icc_profile=ICC)
 white_preview = over(Image.new("RGBA", SIZE, "white"), composite).convert("RGB")
-white_preview.save(ROOT / "科小牛科研助手_白色背景.png", icc_profile=ICC)
-psd.save(ROOT / "科小牛科研助手.psd")
+white_preview.save(ROOT / "科小牛科研版_白色背景.png", icc_profile=ICC)
+psd.save(ROOT / "科小牛科研版.psd")
 
 manifest_path = ASSETS / "图层清单.json"
 manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-print(json.dumps({"psd": str(ROOT / "科小牛科研助手.psd"), "layers": len(psd), "size": SIZE, "parts": len(layers)}, ensure_ascii=False))
+print(json.dumps({"psd": str(ROOT / "科小牛科研版.psd"), "layers": len(psd), "size": SIZE, "parts": len(layers)}, ensure_ascii=False))

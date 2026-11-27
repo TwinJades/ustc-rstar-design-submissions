@@ -15,9 +15,9 @@ SIZE = (2048, 2048)
 SCALE = 2048 / 1254
 WORK = ROOT / ".work"
 WORK.mkdir(exist_ok=True)
-white = Image.open(ROOT / "科小牛科研助手_白色背景.png")
-transparent = Image.open(ROOT / "科小牛科研助手_透明背景.png")
-psd = PSDImage.open(ROOT / "科小牛科研助手.psd")
+white = Image.open(ROOT / "科小牛科研版_白色背景.png")
+transparent = Image.open(ROOT / "科小牛科研版_透明背景.png")
+psd = PSDImage.open(ROOT / "科小牛科研版.psd")
 assert white.size == transparent.size == psd.size == SIZE
 assert white.mode == "RGB" and transparent.mode == "RGBA"
 assert psd.color_mode == ColorMode.RGB
@@ -53,7 +53,7 @@ assert areas[0] / sum(areas) > 0.999
 rendered = psd.composite(force=True, apply_icc=False).convert("RGB")
 diff_white = np.abs(np.array(rendered).astype(np.int16) - np.array(white).astype(np.int16))
 assert diff_white.max() <= 2, int(diff_white.max())
-merged = Image.open(ROOT / "科小牛科研助手.psd").convert("RGB")
+merged = Image.open(ROOT / "科小牛科研版.psd").convert("RGB")
 diff_merged = np.abs(np.array(merged).astype(np.int16) - np.array(white).astype(np.int16))
 assert diff_merged.max() <= 2
 psd[0].visible = False
@@ -108,7 +108,7 @@ for index, layer in enumerate(psd):
         assert changed > 100, layer.name
     independent_checks.append({"图层": layer.name, "隐藏后变化像素": changed})
 
-editable_copy = PSDImage.open(ROOT / "科小牛科研助手.psd")
+editable_copy = PSDImage.open(ROOT / "科小牛科研版.psd")
 editable_glasses = next(layer for layer in editable_copy if layer.name == "黑色圆框眼镜")
 original_offset = editable_glasses.offset
 original_glasses = np.array(editable_glasses.topil())

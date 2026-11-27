@@ -22,9 +22,9 @@ PSD 文字编辑所需字体位于 `assets/fonts`。可自行安装字体，或�
 
 图层和检查范围详见 [制作说明](瀚海星云徽标/制作说明.md)。未进行 Photoshop 桌面编辑验收。
 
-## 科小牛科研助手
+## 科小牛科研版
 
-需要 Python 3.12。在 `科小牛科研助手` 目录中运行：
+需要 Python 3.12。在 `科小牛科研版` 目录中运行：
 
 ```powershell
 python -m pip install --target .work/pythonlibs -r 制作工具/requirements.txt
